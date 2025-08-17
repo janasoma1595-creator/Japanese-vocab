@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mimi Sensei App</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <div id="app-container">
+        <!-- Dashboard View -->
+        <div id="dashboard" class="view">
+            <div class="app-header">
+                <h1>Mimi Sensei 耳先生</h1>
+                <p>Upload a vocabulary file to begin</p>
+            </div>
+            <div class="menu">
+                <input type="file" id="vocab-upload-input" accept=".json" style="display: none;">
+                <label for="vocab-upload-input" class="menu-button" id="upload-button">
+                    <i class="material-icons">upload_file</i>
+                    <span>Upload Vocab (JSON)</span>
+                </label>
+                <hr class="divider">
+                <button class="menu-button" id="jlpt-button" disabled><i class="material-icons">school</i><span>JLPT Path</span></button>
+                <button class="menu-button" id="street-button" disabled><i class="material-icons">ramen_dining</i><span>Street-Smart</span></button>
+                <button class="menu-button" id="quiz-button" disabled><i class="material-icons">sports_esports</i><span>Quiz Dojo</span></button>
+            </div>
+        </div>
+
+        <!-- Learning View (Redesigned) -->
+        <div id="learning-view" class="view">
+            <button class="back-button"><i class="material-icons">chevron_left</i><span>Dashboard</span></button>
+            <div id="learning-card">
+                <div id="vocab-display"><h2 class="kanji"></h2><p class="furigana"></p></div>
+                <div id="meaning-display">
+                    <div class="meaning-box"><div class="lang-label">ENGLISH</div><div class="translation" id="en-meaning"></div></div>
+                    <div class="meaning-box"><div class="lang-label">BENGALI</div><div class="translation" id="bn-meaning"></div></div>
+                </div>
+                <div id="sentence-display">
+                    <p class="jp-sentence"></p>
+                    <div class="sentence-translations"><p class="en-sentence-translation"></p><p class="bn-sentence-translation"></p></div>
+                </div>
+            </div>
+            <!-- Controls Section -->
+            <div id="learning-audio-controls">
+                <button class="learn-audio-button" id="read-word-button"><i class="material-icons">volume_up</i>Word</button>
+                <button class="learn-audio-button" id="read-sentence-button"><i class="material-icons">subject</i>Sentence</button>
+            </div>
+            <!-- NEW Auto Play Controls -->
+            <div id="auto-play-controls">
+                <button class="learn-audio-button" id="auto-play-toggle-button"><i class="material-icons">play_circle_filled</i>Auto Play</button>
+            </div>
+            <button class="menu-button action-button" id="next-card-button">Next Word</button>
+        </div>
+
+        <!-- Quiz View -->
+        <div id="quiz-view" class="view">
+            <button class="back-button"><i class="material-icons">arrow_back_ios</i><span>Dashboard</span></button>
+            <h2>Quiz Dojo</h2><div id="score-display"></div>
+            <div id="quiz-content" style="text-align: center;">
+                <p>Listen and choose the meaning:</p><button id="play-quiz-word-button"><i class="material-icons" style="font-size: 3em;">volume_up</i></button>
+                <div id="quiz-options"></div>
+            </div>
+            <div id="quiz-answer-feedback">
+                <button class="menu-button" id="listen-answer-button"><i class="material-icons">hearing</i>Listen to Correct Answer</button>
+            </div>
+            <button class="menu-button action-button" id="next-question-button">Next</button>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+:root {
+    --primary-color: #212529;
+    --secondary-color: #343a40;
+    --accent-color-1: #0d6efd;
+    --accent-color-2: #ff4757;
+    --accent-color-3: #198754;
+    --upload-color: #6f42c1;
+    --text-color: #f8f9fa;
+    --text-muted: #adb5bd;
+    --correct-green: #198754;
+    --review-red: #dc3545;
+    --correct-outline: #5effa4;
+}
+
+body {
+    font-family: 'Noto Sans JP', 'M PLUS Rounded 1c', 'Noto Sans Bengali', sans-serif;
+    background-color: #1a1a1a;
+    color: var(--text-color); margin: 0; padding: 20px;
+    display: flex; justify-content: center; align-items: center; min-height: 100vh;
+}
+
+#app-container {
+    width: 100%; max-width: 400px; background-color: var(--primary-color);
+    border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    overflow: hidden; display: flex; flex-direction: column;
+}
+
+.view { padding: 25px; box-sizing: border-box; display: none; }
+#dashboard { display: block; }
+.app-header h1 { font-size: 2.5em; }
+.app-header p { color: var(--text-muted); }
+.menu { display: flex; flex-direction: column; gap: 15px; margin-top: 25px; }
+.menu-button {
+    padding: 20px; border: none; border-radius: 12px; font-size: 1.2em;
+    font-weight: 700; color: white; cursor: pointer; transition: all 0.2s;
+    text-align: left; display: flex; align-items: center; gap: 15px;
+}
+.menu-button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+#upload-button { background-color: var(--upload-color); }
+.divider { border: none; border-top: 1px solid var(--secondary-color); margin: 10px 0; }
+
+#jlpt-button { background-color: var(--accent-color-1); }
+#street-button { background-color: var(--accent-color-2); }
+#quiz-button { background-color: var(--accent-color-3); }
+
+.back-button {
+    background: none; border: none; color: var(--text-muted);
+    cursor: pointer; display: flex; align-items: center;
+    font-size: 1.2em; margin-bottom: 15px; padding: 0;
+}
+.back-button .material-icons { font-size: 1.5em; }
+
+/* --- LEARNING VIEW STYLES --- */
+#learning-card { background: var(--secondary-color); border-radius: 15px; padding: 25px; }
+#vocab-display { text-align: center; border-bottom: 1px solid #495057; padding-bottom: 20px; margin-bottom: 20px; }
+#vocab-display .kanji { font-size: 5em; font-weight: 800; margin: 0; }
+#vocab-display .furigana { font-size: 1.5em; color: var(--text-muted); margin-top: -10px; }
+#meaning-display { display: flex; flex-direction: column; gap: 10px; margin-bottom: 25px; }
+.meaning-box { background: var(--primary-color); padding: 12px 18px; border-radius: 8px; }
+.meaning-box .lang-label { font-size: 0.8em; color: var(--text-muted); text-transform: uppercase; }
+.meaning-box .translation { font-size: 1.6em; font-weight: bold; }
+#sentence-display { display: flex; flex-direction: column; gap: 10px; }
+.jp-sentence { font-size: 1.6em; font-weight: bold; line-height: 1.8; margin: 0; }
+ruby rt { font-size: 0.6em; color: #d8baff; user-select: none; }
+.sentence-translations { background: #495057; padding: 15px; border-radius: 8px; }
+.sentence-translations p { margin: 0; font-size: 1em; color: var(--text-color); }
+.sentence-translations p:not(:last-child) { margin-bottom: 8px; }
+
+#learning-audio-controls { display: flex; gap: 15px; margin-top: 25px; }
+.learn-audio-button {
+    flex: 1; padding: 15px; background: var(--accent-color-1);
+    color: white; border: none; border-radius: 10px; font-size: 1.1em;
+    font-weight: bold; cursor: pointer; display: flex; align-items: center;
+    justify-content: center; gap: 8px;
+}
+
+/* NEW AUTO PLAY STYLES */
+#auto-play-controls { margin-top: 15px; }
+#auto-play-toggle-button {
+    width: 100%;
+    background-color: var(--accent-color-1);
+}
+#auto-play-toggle-button.active {
+    background-color: var(--review-red); /* Red when active */
+}
+
+#next-card-button { margin-top: 15px; width: 100%; background-color: var(--correct-green); }
+
+/* --- QUIZ STYLES --- */
+#quiz-view h2 { text-align: center; color: var(--accent-color-3); }
+#score-display { text-align: center; font-size: 1.2em; margin-bottom: 20px; font-weight: bold; }
+#play-quiz-word-button { background: var(--secondary-color); color: white; border: 2px solid var(--accent-color-3); border-radius: 50%; width: 100px; height: 100px; cursor: pointer; }
+#quiz-options { display: grid; grid-template-columns: 1fr; gap: 15px; margin-top: 20px; }
+.quiz-option { background: var(--secondary-color); border: 2px solid transparent; padding: 20px; border-radius: 12px; font-size: 1.1em; color: white; cursor: pointer; }
+.quiz-option.correct { background-color: var(--correct-green); }
+.quiz-option.incorrect { background-color: var(--review-red); }
+.quiz-option.correct-answer { border-color: var(--correct-outline); box-shadow: 0 0 10px var(--correct-outline); }
+#quiz-answer-feedback { margin-top: 20px; display: none; }
+#listen-answer-button { width: 100%; background: var(--accent-color-2); }
+#next-question-button { display: none; width: 100%; margin-top: 15px; background-color: var(--accent-color-1); }
